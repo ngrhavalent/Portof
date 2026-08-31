@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Satria Nugraha V. — Network System Administrator</title>
+<meta name="description" content="Portfolio of Satria Nugraha V., a Network &amp; Systems student specializing in MikroTik, Windows Server, and Linux infrastructure." />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23070b12'/%3E%3Ctext x='50%25' y='58%25' font-family='monospace' font-size='13' fill='%2300e0ff' text-anchor='middle'%3E&gt;_%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- background grid / ambience -->
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" id="bgGlow" aria-hidden="true"></div>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">
+      <span class="logo-bracket">[</span>SN<span class="logo-blink">_</span><span class="logo-bracket">]</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link" data-nav>~/home</a>
+      <a href="#about" class="nav-link" data-nav>~/about</a>
+      <a href="#skills" class="nav-link" data-nav>~/skills</a>
+      <a href="#projects" class="nav-link" data-nav>~/projects</a>
+      <a href="#contact" class="nav-link" data-nav>~/contact</a>
+    </nav>
+
+    <a href="#contact" class="btn btn-ghost nav-cta">Get in Touch</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+
+      <div class="hero-text">
+        <div class="terminal-window" role="img" aria-label="Terminal boot sequence">
+          <div class="terminal-bar">
+            <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+            <span class="terminal-title">satria@network-portfolio</span>
+          </div>
+          <div class="terminal-body" id="terminalBody" aria-hidden="true"></div>
+        </div>
+
+        <h1 class="hero-name reveal">
+          SATRIA NUGRAHA<span class="accent">.</span>V
+        </h1>
+        <p class="hero-role reveal" style="transition-delay:.08s">
+          <span class="prompt">&gt;</span> Network System Administrator
+        </p>
+        <p class="hero-desc reveal" style="transition-delay:.16s">
+          Building resilient networks — from MikroTik gateways and Windows Server
+          domains to hardened Linux hosts. Three years of hands-on infrastructure,
+          one config file at a time.
+        </p>
+
+        <div class="hero-meta reveal" style="transition-delay:.24s">
+          <span class="status-pill">
+            <span class="status-dot"></span> Open to internship / job opportunities
+          </span>
+          <span class="meta-loc">📍 Malang, East Java, Indonesia</span>
+        </div>
+
+        <div class="hero-actions reveal" style="transition-delay:.32s">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <svg viewBox="0 0 460 460" class="topology-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+
+          <!-- connecting lines -->
+          <path id="pathRC" class="link" d="M230,230 L230,80" />
+          <path id="pathRS" class="link" d="M230,230 L90,300" />
+          <path id="pathRV" class="link" d="M230,230 L370,300" />
+          <path id="pathRW" class="link" d="M230,230 L230,380" />
+
+          <!-- moving packets -->
+          <circle r="4.5" class="packet packet-cyan">
+            <animateMotion dur="2.6s" repeatCount="indefinite" begin="0s">
+              <mpath href="#pathRC" xlink:href="#pathRC" />
+            </animateMotion>
+          </circle>
+          <circle r="4.5" class="packet packet-violet">
+            <animateMotion dur="3.1s" repeatCount="indefinite" begin=".4s">
+              <mpath href="#pathRS" xlink:href="#pathRS" />
+            </animateMotion>
+          </circle>
+          <circle r="4.5" class="packet packet-cyan">
+            <animateMotion dur="2.9s" repeatCount="indefinite" begin=".9s">
+              <mpath href="#pathRV" xlink:href="#pathRV" />
+            </animateMotion>
+          </circle>
+          <circle r="4.5" class="packet packet-violet">
+            <animateMotion dur="3.4s" repeatCount="indefinite" begin="1.3s">
+              <mpath href="#pathRW" xlink:href="#pathRW" />
+            </animateMotion>
+          </circle>
+
+          <!-- core router node -->
+          <g class="node node-core">
+            <circle cx="230" cy="230" r="34" class="node-ring" />
+            <circle cx="230" cy="230" r="22" class="node-core-fill" />
+            <text x="230" y="235" text-anchor="middle" class="node-label">RTR</text>
+          </g>
+
+          <!-- edge nodes -->
+          <g class="node">
+            <circle cx="230" cy="80" r="24" class="node-fill" />
+            <text x="230" y="85" text-anchor="middle" class="node-label">CLOUD</text>
+          </g>
+          <g class="node">
+            <circle cx="90" cy="300" r="24" class="node-fill" />
+            <text x="90" y="305" text-anchor="middle" class="node-label">SW</text>
+          </g>
+          <g class="node">
+            <circle cx="370" cy="300" r="24" class="node-fill" />
+            <text x="370" y="305" text-anchor="middle" class="node-label">SRV</text>
+          </g>
+          <g class="node">
+            <circle cx="230" cy="380" r="24" class="node-fill" />
+            <text x="230" y="385" text-anchor="middle" class="node-label">WiFi</text>
+          </g>
+        </svg>
+      </div>
+
+    </div>
+    <a href="#about" class="scroll-cue" aria-label="Scroll down">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <p class="eyebrow reveal">~/about $ cat profile.md</p>
+      <h2 class="section-title reveal">About</h2>
+
+      <div class="about-grid">
+
+        <div class="neofetch-card reveal">
+          <div class="neofetch-head">
+            <span class="prompt">satria</span><span class="muted">@</span><span class="prompt">smktelkom</span>
+          </div>
+          <div class="neofetch-rule">--------------------------</div>
+          <dl class="neofetch-list">
+            <div><dt>OS</dt><dd>CentOS 9 / Windows Server 2022</dd></div>
+            <div><dt>Shell</dt><dd>MikroTik RouterOS</dd></div>
+            <div><dt>Role</dt><dd>Network System Administrator</dd></div>
+            <div><dt>School</dt><dd>SMK Telkom Malang — TKJ</dd></div>
+            <div><dt>Uptime</dt><dd>2024 — Present</dd></div>
+            <div><dt>Focus</dt><dd>Networking · Server Admin · App Dev</dd></div>
+            <div><dt>Languages</dt><dd>Indonesian, English</dd></div>
+            <div><dt>Status</dt><dd><span class="status-dot"></span> Open to opportunities</dd></div>
+          </dl>
+        </div>
+
+        <div class="about-copy reveal" style="transition-delay:.1s">
+          <p>
+            I'm a Computer and Network Engineering student at SMK Telkom Malang with
+            a strong interest in networking, systems administration, and digital
+            application development. Over three consecutive years of hands-on
+            projects, I've built and configured Windows and Linux servers as well
+            as MikroTik devices — replicating production-like environments from
+            the ground up.
+          </p>
+          <p>
+            I'm currently looking for an internship or entry-level opportunity as a
+            Network System Administrator, where I can apply my networking, server
+            configuration, and troubleshooting skills to real infrastructure.
+          </p>
+
+          <div class="badge-row">
+            <span class="badge">CCNA Certified · 2026</span>
+            <span class="badge">3 Years Hands-on Projects</span>
+            <span class="badge">UKBI Score 631 — Excellent</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <p class="eyebrow reveal">~/skills $ ip link show</p>
+      <h2 class="section-title reveal">Skills &amp; Interfaces</h2>
+      <p class="section-sub reveal">Every interface below is configured, tested, and up.</p>
+
+      <div class="iface-grid">
+
+        <div class="iface-card reveal">
+          <div class="iface-head">
+            <span class="iface-name">eth0</span>
+            <span class="iface-status"><span class="status-dot"></span>UP</span>
+          </div>
+          <p class="iface-desc">Networking</p>
+          <div class="chip-row">
+            <span class="chip">CCNA</span>
+            <span class="chip">Cisco Networking</span>
+            <span class="chip">MikroTik RouterOS</span>
+            <span class="chip">Subnetting</span>
+            <span class="chip">Splicing</span>
+            <span class="chip">Crimping</span>
+          </div>
+        </div>
+
+        <div class="iface-card reveal" style="transition-delay:.06s">
+          <div class="iface-head">
+            <span class="iface-name">eth1</span>
+            <span class="iface-status"><span class="status-dot"></span>UP</span>
+          </div>
+          <p class="iface-desc">Systems &amp; Servers</p>
+          <div class="chip-row">
+            <span class="chip">Windows Server</span>
+            <span class="chip">Linux (CentOS)</span>
+            <span class="chip">DNS Server</span>
+            <span class="chip">Web / SSH / FTP Server</span>
+          </div>
+        </div>
+
+        <div class="iface-card reveal" style="transition-delay:.12s">
+          <div class="iface-head">
+            <span class="iface-name">eth2</span>
+            <span class="iface-status"><span class="status-dot"></span>UP</span>
+          </div>
+          <p class="iface-desc">Tools &amp; Workflow</p>
+          <div class="chip-row">
+            <span class="chip">Cisco Packet Tracer</span>
+            <span class="chip">Figma (UI/UX)</span>
+            <span class="chip">Troubleshooting</span>
+            <span class="chip">Documentation</span>
+          </div>
+        </div>
+
+        <div class="iface-card reveal" style="transition-delay:.18s">
+          <div class="iface-head">
+            <span class="iface-name">eth3</span>
+            <span class="iface-status"><span class="status-dot"></span>UP</span>
+          </div>
+          <p class="iface-desc">Soft Skills</p>
+          <div class="chip-row">
+            <span class="chip">Leadership</span>
+            <span class="chip">Team Collaboration</span>
+            <span class="chip">Communication</span>
+            <span class="chip">Problem-Solving</span>
+            <span class="chip">Adaptability</span>
+            <span class="chip">Time Management</span>
+            <span class="chip">Attention to Detail</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section" id="projects">
+    <div class="container">
+      <p class="eyebrow reveal">~/projects $ tail -f activity.log</p>
+      <h2 class="section-title reveal">Projects</h2>
+      <p class="section-sub reveal">Three years of Level Advancement Test projects, newest first.</p>
+
+      <div class="log-list">
+
+        <article class="log-card reveal">
+          <div class="log-head">
+            <span class="log-year">2026</span>
+            <h3 class="log-title">Multi-Platform Network Infrastructure Administration and Integration</h3>
+            <span class="log-badge">EXCELLENT</span>
+          </div>
+          <ul class="log-points">
+            <li>Configured MikroTik RouterOS as the network gateway, enabling internet access across wired and wireless segments via NAT.</li>
+            <li>Automated IP assignment for both segments with dedicated DHCP servers, including a custom wireless SSID.</li>
+            <li>Integrated a multi-domain DNS relay on MikroTik for reliable cross-platform domain resolution.</li>
+            <li>Deployed Web, SSH, and FTP services network-wide through the MikroTik-managed network.</li>
+            <li>Achieved an "Excellent" rating in a 4-hour multi-platform practical exam covering MikroTik, Windows Server, and Linux.</li>
+          </ul>
+        </article>
+
+        <article class="log-card reveal" style="transition-delay:.08s">
+          <div class="log-head">
+            <span class="log-year">2025</span>
+            <h3 class="log-title">Building the Foundation of Networking and System Administration</h3>
+            <span class="log-badge">EXCELLENT</span>
+          </div>
+          <ul class="log-points">
+            <li>Enabled internal domain resolution by configuring Windows Server 2022 with a DNS Server role.</li>
+            <li>Deployed and configured IIS on Windows Server 2022 to host a custom landing page network-wide.</li>
+            <li>Secured remote Linux administration by configuring SSH (sshd) access control on CentOS 9.</li>
+            <li>Replicated a production-like environment safely on an isolated host-only network.</li>
+          </ul>
+        </article>
+
+        <article class="log-card reveal" style="transition-delay:.16s">
+          <div class="log-head">
+            <span class="log-year">2024</span>
+            <h3 class="log-title">Small-Scale Network Architecture for Peer-to-Peer Communication &amp; File Sharing</h3>
+            <span class="log-badge">EXCELLENT</span>
+          </div>
+          <ul class="log-points">
+            <li>Connected multiple department LAN segments by designing a router-switch office network hierarchy.</li>
+            <li>Optimized IP address allocation across segments through structured subnetting.</li>
+            <li>Ensured stable connectivity by configuring static IP for servers and DHCP for client devices.</li>
+            <li>Confirmed end-to-end connectivity by verifying and troubleshooting routing in Cisco Packet Tracer.</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <!-- organizational / activity strip -->
+      <div class="activity-strip reveal">
+        <h3 class="activity-title">Other Activity</h3>
+        <div class="activity-grid">
+          <div class="activity-item">
+            <span class="activity-tag">2025 · Committee Lead</span>
+            <p>AI Prompting &amp; Usage Workshop — equipped junior high school students with fundamental AI prompting skills by leading the organizing committee and delivering the training curriculum.</p>
+          </div>
+          <div class="activity-item">
+            <span class="activity-tag">2025 · Captain Team</span>
+            <p>Moklet Idea Challenge — delivered a complete digital application concept for urban gardening, from market research to a working prototype, leading a cross-disciplinary team through UI/UX design in Figma.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <p class="eyebrow reveal">~/contact $ ./connect.sh</p>
+      <h2 class="section-title reveal">Let's Connect</h2>
+      <p class="section-sub reveal">Reach out directly, or send a message below.</p>
+
+      <div class="contact-grid">
+
+        <div class="contact-info reveal">
+          <button class="contact-row" data-copy="satriangrhav@gmail.com" type="button">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">satriangrhav@gmail.com</span>
+            <span class="copy-hint">Copy</span>
+          </button>
+          <button class="contact-row" data-copy="+62 812-5904-8830" type="button">
+            <span class="contact-label">Phone</span>
+            <span class="contact-value">+62 812-5904-8830</span>
+            <span class="copy-hint">Copy</span>
+          </button>
+          <div class="contact-row contact-row-static">
+            <span class="contact-label">Location</span>
+            <span class="contact-value">Malang, East Java, Indonesia</span>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" style="transition-delay:.1s">
+          <label class="field">
+            <span class="field-label">$ name</span>
+            <input type="text" name="name" id="cfName" placeholder="Your name" required />
+          </label>
+          <label class="field">
+            <span class="field-label">$ email</span>
+            <input type="email" name="email" id="cfEmail" placeholder="you@example.com" required />
+          </label>
+          <label class="field">
+            <span class="field-label">$ message</span>
+            <textarea name="message" id="cfMessage" rows="5" placeholder="Tell me about the opportunity or project..." required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Satria Nugraha V. — built with HTML, CSS &amp; vanilla JS.</p>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
